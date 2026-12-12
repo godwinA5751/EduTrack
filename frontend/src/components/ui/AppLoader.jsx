@@ -2,6 +2,14 @@
 export default function AppLoader({
   message = "Loading EduTrack...",
 }) {
+  const bars = [
+    { file: "bar-1.png", left: "17.37%", width: "7.82%", height: "11.97%", delay: "0s" },
+    { file: "bar-2.png", left: "28.82%", width: "7.82%", height: "19.12%", delay: "0.12s" },
+    { file: "bar-3.png", left: "39.89%", width: "8.02%", height: "34.24%", delay: "0.24s" },
+    { file: "bar-4.png", left: "51.53%", width: "8.02%", height: "40.97%", delay: "0.36s" },
+    { file: "bar-5.png", left: "63.36%", width: "7.82%", height: "27.52%", delay: "0.48s" },
+  ];
+
   return (
     <div
       className="min-h-screen w-full flex items-center justify-center px-4
@@ -9,17 +17,75 @@ export default function AppLoader({
       from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
       dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]"
     >
-      <div className="flex flex-col items-center gap-5">
-        {/* Loading spinner */}
-        <div className="relative h-14 w-14">
-          <div className="absolute inset-0 rounded-full border-4 border-white/25" />
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-white animate-spin" />
+      <div className="flex flex-col items-center gap-3">
+
+        {/* Animated EduTrack Logo */}
+        <div className="relative w-26 sm:w-30 aspect-524/476">
+
+          {/* Stationary Graduation Cap */}
+          <img
+            src="/edutrack-loader/cap.png"
+            alt=""
+            className="absolute top-0 left-0 w-full h-auto z-20"
+          />
+
+          {/* Animated Chart Bars */}
+          {bars.map((bar, index) => (
+            <img
+              key={bar.file}
+              src={`/edutrack-loader/${bar.file}`}
+              alt=""
+              className={`absolute bottom-0 bar-animation bar-${index + 1}`}
+              style={{
+                left: bar.left,
+                width: bar.width,
+                height: bar.height,
+                animationDelay: bar.delay,
+              }}
+            />
+          ))}
+
+          {/* Stationary Chart Baseline */}
+          <img
+            src="/edutrack-loader/baseline.png"
+            alt=""
+            className="absolute bottom-0 left-[2.67%] w-[96.37%] h-auto z-10"
+          />
         </div>
 
+        {/* Loading Message */}
         <p className="text-white font-semibold tracking-wide animate-pulse">
           {message}
         </p>
+
       </div>
+
+      <style>{`
+        .bar-animation {
+          object-fit: fill;
+          transform-origin: bottom center;
+          animation: chartMovement 1.1s ease-in-out infinite alternate;
+          will-change: transform;
+        }
+
+        @keyframes chartMovement {
+          0% {
+            transform: scaleY(0.55);
+          }
+          50% {
+            transform: scaleY(1.05);
+          }
+          100% {
+            transform: scaleY(0.7);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bar-animation {
+            animation: none;
+          }
+        }
+      `}</style>
     </div>
   );
 }
