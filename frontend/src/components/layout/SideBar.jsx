@@ -157,7 +157,7 @@ export default function Sidebar({ icon, name, role }) {
       <nav
         className="
           md:hidden fixed
-          bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]
+          bottom-4
           left-4 right-4 z-50
           bg-linear-to-br
           from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
