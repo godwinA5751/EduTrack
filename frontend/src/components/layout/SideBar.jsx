@@ -157,7 +157,7 @@ export default function Sidebar({ icon, name, role }) {
       <nav
         className="
           mobile-bottom-nav
-          md:hidden fixed bottom-2 left-4 right-4 z-50
+          md:hidden fixed bottom-0 left-4 right-4 z-50
           bg-linear-to-br
           from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
           dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
