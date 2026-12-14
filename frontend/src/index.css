@@ -20,3 +20,10 @@
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;     /* Firefox */
 }
+
+/* Keep the installed PWA navigation at its current position */
+@media (display-mode: standalone) {
+  .mobile-bottom-nav {
+    bottom: 1rem;
+  }
+}
