@@ -420,7 +420,7 @@ function PdfExtract() {
       dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden"
     >
       {/* Header */}
-      <div className="fixed top-8 left-6 right-6 md:left-68 z-50 rounded-3xl border border-white/30 bg-white/50 dark:bg-transparent p-5 text-[#0D5C75] dark:text-white shadow-xl backdrop-blur-xl sm:p-8">
+      <div className="fixed top-8 left-6 right-6 md:left-68 z-50 rounded-3xl border border-white/30 dark:border-white/10 bg-white/50 dark:bg-transparent p-5 text-[#0D5C75] dark:text-white shadow-xl backdrop-blur-xl sm:p-8 shadow-[#0D5C75]/10 dark:shadow-[#64D5E0]/20">
         <button
           type="button"
           onClick={() => navigate(`/semester?level=${level}`)}
