@@ -156,13 +156,15 @@ export default function Sidebar({ icon, name, role }) {
       {/* Mobile Bottom Navigation */}
       <nav
         className="
-          md:hidden fixed bottom-4 left-4 right-4 z-50
+          md:hidden fixed
+          bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]
+          left-4 right-4 z-50
           bg-linear-to-br
           from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
           dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
           backdrop-blur-xl
           shadow-2xl
-          px-1 pb-[env(safe-area-inset-bottom)] rounded-3xl
+          px-1 py-1 rounded-3xl
         "
       >
         {/* More Menu */}
