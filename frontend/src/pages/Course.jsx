@@ -363,7 +363,7 @@ export default function Courses() {
 
       {/* Form */}
       {(!currentUser || isLoading) ? <CoursesSkeleton /> : (
-        <div className="grid grid-cols-1 lg:items-start gap-6 pt-14 md:pt-15 px-3 pb-10 h-[calc(100vh-90px)] md:h-[calc(100vh-64px)] overflow-y-auto scrollbar-hide">
+        <div className="grid grid-cols-1 lg:items-start gap-6 pt-14 md:pt-15 px-3 pb-15 h-[calc(100vh-70px)] md:h-[calc(100vh-64px)] overflow-y-auto scrollbar-hide">
           
           <div className="bg-white/20 dark:bg-white/5 backdrop-blur-md p-5 sm:p-6 rounded-2xl space-y-4">
             <h2 className="text-white font-semibold text-lg">

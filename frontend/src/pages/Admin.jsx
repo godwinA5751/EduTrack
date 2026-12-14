@@ -163,7 +163,7 @@ export default function Admin() {
 
     <Header title="Admin" subtitle="Manage EduTrack users" />
 
-    <div className="pt-27 md:pt-36 px-3 pb-8 h-[calc(100vh-82px)] overflow-y-auto scrollbar-hide">
+    <div className="pt-27 md:pt-36 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide">
       {isLoading ? <AdminSkeleton /> : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

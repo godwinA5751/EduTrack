@@ -161,7 +161,7 @@ export default function Levels() {
       <Header title="Levels" subtitle="Your academic levels overview" />
 
       {!currentUser || isLoading ? <LevelsSkeleton /> : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-27 sm:pt-30 md:pt-36 px-3 pb-10 h-[calc(100vh-73px)] overflow-y-auto scrollbar-hide ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-27 sm:pt-30 md:pt-36 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide ">
           {levels.map((lvl) => {
             const stats = levelStats[lvl.id] || {
               units: 0,

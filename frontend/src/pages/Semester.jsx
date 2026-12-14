@@ -326,7 +326,7 @@ export default function Semester() {
       {!currentUser || isLoading ? (
         <SemesterSkeleton />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-14 md:pt-20 px-3 pb-10 h-[calc(100vh-90px)] overflow-y-auto scrollbar-hide">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-14 md:pt-20 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide">
           <button
             type="button"
             onClick={() => navigate(`/pdf-extract?level=${levelNumber}`)}
