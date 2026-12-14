@@ -172,9 +172,9 @@ export default function Login() {
             onChange={(e) => setRememberMe(e.target.checked)}
             className="
               appearance-none w-4.5 h-4.5 rounded-full
-              border-2 border-gray-500 dark:border-white/70
+              border-2 border-[#199bc3] dark:border-[#11717e]
               bg-transparent
-              checked:bg-[#0D5C75] checked:border-[#0D5C75]
+              checked:bg-[#199FB1] checked:border-[#199FB1] checked:dark:bg-[#0D5C75] checked:dark:border-[#0D5C75]
               checked:after:content-['✓']
               checked:after:flex checked:after:items-center
               checked:after:justify-center checked:after:text-white

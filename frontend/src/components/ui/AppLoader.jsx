@@ -1,7 +1,5 @@
 
-export default function AppLoader({
-  message = "Loading EduTrack...",
-}) {
+export default function AppLoader() {
   const bars = [
     { file: "bar-1.png", left: "17.37%", width: "7.82%", height: "11.97%", delay: "0s" },
     { file: "bar-2.png", left: "28.82%", width: "7.82%", height: "19.12%", delay: "0.12s" },
@@ -20,13 +18,13 @@ export default function AppLoader({
       <div className="flex flex-col items-center gap-3">
 
         {/* Animated EduTrack Logo */}
-        <div className="relative w-26 sm:w-30 aspect-524/476">
+        <div className="relative w-20 sm:w-24 aspect-524/476">
 
           {/* Stationary Graduation Cap */}
           <img
             src="/edutrack-loader/cap.png"
             alt=""
-            className="absolute top-0 left-0 w-full h-auto z-20"
+            className="absolute top-0 left-0 w-20 h-auto z-20"
           />
 
           {/* Animated Chart Bars */}
@@ -52,12 +50,6 @@ export default function AppLoader({
             className="absolute bottom-0 left-[2.67%] w-[96.37%] h-auto z-10"
           />
         </div>
-
-        {/* Loading Message */}
-        <p className="text-white font-semibold tracking-wide animate-pulse">
-          {message}
-        </p>
-
       </div>
 
       <style>{`

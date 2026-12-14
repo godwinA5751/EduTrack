@@ -1,7 +1,5 @@
 
-import { pdfjsLib } from "../../lib/pdfWorker";
-
-function getPdfErrorMessage(error) {
+function getPdfErrorMessage(error, pdfjsLib) {
   const errorName = error?.name || "";
   const errorMessage = String(error?.message || "").toLowerCase();
 
@@ -70,6 +68,7 @@ export async function extractPdfText(file) {
   }
 
   let loadingTask;
+  let pdfjsLib;
 
   try {
     const header = await file.slice(0, 5).arrayBuffer();
@@ -80,6 +79,9 @@ export async function extractPdfText(file) {
         "The selected file is not a valid PDF document. Please choose a genuine PDF file."
       );
     }
+
+    const pdfWorkerModule = await import("../../lib/pdfWorker");
+    pdfjsLib = pdfWorkerModule.pdfjsLib;
 
     const arrayBuffer = await file.arrayBuffer();
 
@@ -153,7 +155,7 @@ export async function extractPdfText(file) {
       throw error;
     }
 
-    throw new Error(getPdfErrorMessage(error));
+    throw new Error(getPdfErrorMessage(error, pdfjsLib));
   } finally {
     if (loadingTask) {
       try {

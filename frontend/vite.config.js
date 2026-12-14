@@ -15,7 +15,7 @@ export default defineConfig({
       includeAssets: [
         "logo.PNG",
         "apple-touch-icon.png",
-        "favicon.ico"
+        "favicon.ico",
       ],
 
       manifest: {
@@ -67,9 +67,43 @@ export default defineConfig({
 
       workbox: {
         globPatterns: [
-          "**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg}"
+          "**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg}",
         ],
       },
     }),
   ],
+
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+
+          if (
+            id.includes("react-dom") ||
+            id.includes("/react/") ||
+            id.includes("scheduler")
+          ) {
+            return "vendor-react";
+          }
+
+          if (id.includes("@supabase")) {
+            return "vendor-supabase";
+          }
+
+          if (id.includes("@tanstack")) {
+            return "vendor-query";
+          }
+
+          if (id.includes("pdfjs-dist")) {
+            return "vendor-pdf";
+          }
+
+          if (id.includes("react-icons")) {
+            return "vendor-icons";
+          }
+        },
+      },
+    },
+  },
 });

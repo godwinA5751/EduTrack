@@ -61,38 +61,44 @@ export default function Profile() {
 
   return (
     <div className="
-      bg-linear-to-br 
+      min-h-screen overflow-x-hidden
+        px-4 pt-4 pb-28 md:pb-8
+        md:pl-68 md:pr-6 md:pt-4
+      bg-linear-to-br
       from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] min-h-screen overflow-hidden">
+      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
+    ">
       <Header title="Profile" subtitle="Your academic summary" />
 
-        <div className="px-6 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide scroll-smooth">
-          <div className="max-w-3xl mx-auto mt-40 lg:my-50 md:mt-45 bg-white/20 dark:bg-white/5 backdrop-blur-md rounded-3xl p-8 shadow-lg flex flex-col gap-6">
-            {/* Avatar */}
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-full bg-[#A7EBF2]/50 dark:bg-[#0B1F2A] flex items-center justify-center text-3xl font-bold text-white">
-                {initial}
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-white">
-                  {profile.full_name}
-                </h2>
-                <p className="text-white/80">{profile.matric_no}</p>
-              </div>
+      <main className="pt-32 pb-8">
+        <div className="max-w-3xl mx-auto bg-white/20 dark:bg-white/5 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col gap-6">
+
+          {/* Avatar */}
+          <div className="flex items-center gap-4">
+            <div className="w-20 h-20 rounded-full bg-[#A7EBF2]/50 dark:bg-[#0B1F2A] flex items-center justify-center text-3xl font-bold text-white">
+              {initial}
             </div>
-  
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <Stat label="Current Level" value={currentLevel} />
-              <Stat label="Cumulative GPA" value={stats.cgpa.toFixed(2)} />
-              <Stat label="Levels" value={stats.levels} />
-              <Stat label="Semesters" value={stats.semesters} />
-              <Stat label="Total Units" value={stats.units} />
-              <Stat label="Total Points" value={stats.points} />
-              <Stat label="Class" value={degreeClass} />
+
+            <div>
+              <h2 className="text-2xl font-bold text-white">
+                {profile.full_name}
+              </h2>
+              <p className="text-white/80">{profile.matric_no}</p>
             </div>
           </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <Stat label="Current Level" value={currentLevel} />
+            <Stat label="Cumulative GPA" value={stats.cgpa.toFixed(2)} />
+            <Stat label="Levels" value={stats.levels} />
+            <Stat label="Semesters" value={stats.semesters} />
+            <Stat label="Total Units" value={stats.units} />
+            <Stat label="Total Points" value={stats.points} />
+            <Stat label="Class" value={degreeClass} />
+          </div>
         </div>
+      </main>
     </div>
   );
 }

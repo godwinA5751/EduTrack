@@ -10,6 +10,7 @@ import {
 import { getExistingAcademicRecords } from "../queries/importQueries";
 import { importPdfCourses } from "../services/academic/pdfImportService";
 import { refreshAcademicData } from "../services/academic/refreshAcademicData";
+import ImportConfirmationModal from "../components/academic/ImportConfirmationModal";
 
 const GRADE_POINTS = {
   A: 5,
@@ -410,29 +411,32 @@ function PdfExtract() {
 
   return (
     <div
-      className="min-h-screen p-8 text-gray-900
+      className=" text-gray-900
+      min-h-screen 
+      px-4 pt-11 md:pb-8
+      md:pl-68 md:pr-6 md:pt-4
       bg-linear-to-br
-      from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
+      from-[#A5D1E1] via-[#1c707b] to-[#0D5C75]
       dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden"
     >
       {/* Header */}
-      <div className="fixed top-8 left-6 right-6 z-50 rounded-3xl border border-white/30 bg-white/20 p-5 text-white shadow-xl backdrop-blur-xl sm:p-8">
+      <div className="fixed top-8 left-6 right-6 md:left-68 z-50 rounded-3xl border border-white/30 bg-white/50 dark:bg-transparent p-5 text-[#0D5C75] dark:text-white shadow-xl backdrop-blur-xl sm:p-8">
         <button
           type="button"
           onClick={() => navigate(`/semester?level=${level}`)}
-          className="mb-6 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/15 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/25 cursor-pointer"
+          className="mb-6 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-[#0D5C75]/30 px-4 py-2 text-sm font-medium  transition hover:bg-white/25 cursor-pointer"
         >
           <FaArrowLeft />
           Back
         </button>
 
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/20 text-3xl">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-[#0D5C75]/30 text-3xl">
             📄
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em]">
               Academic Records
             </p>
 
@@ -442,14 +446,14 @@ function PdfExtract() {
           </div>
         </div>
 
-        <p className="mt-5 max-w-2xl text-sm leading-6 text-white/85">
+        <p className="mt-5 max-w-2xl text-sm leading-6 ">
           Upload your institution's result PDF, review the
           extracted courses, correct any mistakes, and import
           your academic records into EduTrack.
         </p>
       </div>
 
-      <div className="mx-auto max-w-5xl space-y-6 sm:space-y-8 mt-8 h-[calc(100vh-75px)] overflow-y-auto scrollbar-hide pt-60">
+      <div className=" max-w-5xl space-y-6 sm:space-y-8 pt-65 md:pt-70 px-3 pb-10 h-[calc(100vh-90px)] overflow-y-auto scrollbar-hide">
 
         {/* PDF selection */}
         <div className="space-y-5">
@@ -1031,46 +1035,15 @@ function PdfExtract() {
                     : "Review and Import Courses"}
               </button>
 
-              {showImportConfirmation && (
-                <div className="mt-5 rounded-2xl border border-[#199FB1]/30 bg-[#199FB1]/5 p-5 dark:border-[#64D5E0]/20 dark:bg-white/5">
-                  <h3 className="font-bold text-gray-100">
-                    Confirm Result Import
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">
-                    You are importing {reviewedCourses.length} courses
-                    ({totalUnits} units) into Level {level}. This will
-                    create missing semesters and update your academic
-                    statistics.
-                  </p>
-
-                  <p className="mt-3 text-xs leading-5 text-amber-700 dark:text-amber-400">
-                    Please make sure you have reviewed all course codes,
-                    units, grades and semesters. This operation cannot
-                    be undone from this screen.
-                  </p>
-
-                  <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                    <button
-                      type="button"
-                      onClick={handleImport}
-                      disabled={importing}
-                      className="rounded-xl bg-[#0D5C75] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#08485D] disabled:opacity-50 cursor-pointer"
-                    >
-                      {importing ? "Importing..." : "Confirm Import"}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowImportConfirmation(false)}
-                      disabled={importing}
-                      className="rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10 cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
+              <ImportConfirmationModal
+                open={showImportConfirmation}
+                importing={importing}
+                courseCount={reviewedCourses.length}
+                totalUnits={totalUnits}
+                level={level}
+                onConfirm={handleImport}
+                onCancel={() => setShowImportConfirmation(false)}
+              />
             </section>
           </>
         )}

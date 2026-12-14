@@ -344,12 +344,14 @@ export default function Courses() {
   };
 
   return (
-    <div className="min-h-screen p-8 
+    <div className="min-h-screen 
+      px-4 pt-8 md:pb-8
+      md:pl-68 md:pr-6
       bg-linear-to-br 
       from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]">
+      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-3 fixed top-6 left-4 z-50 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl">
+      <div className="flex items-center gap-3 fixed top-6 left-4 md:left-68 z-50 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl">
         <button onClick={() => navigate(`/semester?level=${level}`)}>
           <FaArrowLeft className="text-white cursor-pointer hover:scale-110 transition-transform duration-300 ease-out hover:translate-x-0.5" />
         </button>
@@ -361,71 +363,173 @@ export default function Courses() {
 
       {/* Form */}
       {(!currentUser || isLoading) ? <CoursesSkeleton /> : (
-        <div className="grid lg:grid-cols-2 gap-6 mt-24">
-          <div className="bg-white/20 dark:bg-white/5 p-6 rounded-xl space-y-3 text-center">
-            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-              <input name="code" value={form.code} onChange={handleChange} placeholder="Course (e.g MTH101)" className="input bg-white/30 dark:bg-white/10 text-white placeholder-white/70 rounded-xl px-4 py-1 w-60 sm:w-40" />
-              <input name="unit" type="number" value={form.unit} onChange={handleChange} placeholder="Unit" className="input bg-white/30 dark:bg-white/10 text-white placeholder-white/70 rounded-xl px-4 py-1 w-60 sm:w-40" />
-              <select name="grade" value={form.grade} onChange={handleChange} className="input bg-white/30 dark:bg-white/10 text-white rounded-xl px-4 py-1 w-60 sm:w-40">
-                <option value="" disabled>Grade</option>
-                {Object.keys(GRADE_POINTS).map(g => (
-                  <option className="text-black/60" key={g}>{g}</option>
-                ))}
-              </select>
+        <div className="grid grid-cols-1 lg:items-start gap-6 pt-14 md:pt-15 px-3 pb-10 h-[calc(100vh-90px)] md:h-[calc(100vh-64px)] overflow-y-auto scrollbar-hide">
+          
+          <div className="bg-white/20 dark:bg-white/5 backdrop-blur-md p-5 sm:p-6 rounded-2xl space-y-4">
+            <h2 className="text-white font-semibold text-lg">
+              Add New Course
+            </h2>
+
+            <div className="grid grid-cols-2 gap-3">
+              {/* Course Code */}
+              <div className="col-span-2 space-y-1">
+                <label className="text-sm text-white/80">
+                  Course Code
+                </label>
+                <input
+                  name="code"
+                  value={form.code}
+                  onChange={handleChange}
+                  placeholder="e.g. CSC301"
+                  className="input w-full bg-white/30 dark:bg-white/10 text-white placeholder-white/70 rounded-xl px-4 py-3"
+                />
+              </div>
+
+              {/* Units */}
+              <div className="space-y-1">
+                <label className="text-sm text-white/80">
+                  Credit Units
+                </label>
+                <input
+                  name="unit"
+                  type="number"
+                  value={form.unit}
+                  onChange={handleChange}
+                  placeholder="e.g. 3"
+                  className="input w-full bg-white/30 dark:bg-white/10 text-white placeholder-white/70 rounded-xl px-4 py-3"
+                />
+              </div>
+
+              {/* Grade */}
+              <div className="space-y-1">
+                <label className="text-sm text-white/80">
+                  Grade
+                </label>
+                <select
+                  name="grade"
+                  value={form.grade}
+                  onChange={handleChange}
+                  className="input w-full bg-white/30 dark:bg-white/10 text-white rounded-xl px-4 py-3"
+                >
+                  <option value="" disabled>Select grade</option>
+                  {Object.keys(GRADE_POINTS).map((g) => (
+                    <option className="text-black" key={g} value={g}>
+                      {g}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-            <button disabled={isAdding || isDeleting} onClick={addCourseHandler} className="btn bg-white/20 dark:bg-white/5 px-4 py-2 cursor-pointer rounded-xl text-white hover:bg-white/30 dark:hover:bg-white/10 transition disabled:opacity-60 disabled:cursor-not-allowed">
+
+            <button
+              disabled={isAdding || isDeleting}
+              onClick={addCourseHandler}
+              className="w-full bg-white/20 dark:bg-white/5 px-4 py-3 cursor-pointer rounded-xl text-white font-semibold hover:bg-white/30 dark:hover:bg-white/10 transition disabled:opacity-60 disabled:cursor-not-allowed"
+            >
               {isAdding ? "Adding..." : "Add Course"}
             </button>
-            {message && <p className="text-white">{message}</p>}
+
+            {message && (
+              <p className="text-white text-sm text-center">{message}</p>
+            )}
           </div>
-  
+
           {/* Courses */}
-          <div className="space-y-2">
-            <div className="grid grid-cols-4 items-center bg-white/20 dark:bg-white/5 p-3 rounded-xl text-white font-semibold">
-              <span>Courses</span>
-              <span className="text-center">Units</span>
-              <span className="text-center">Grade</span>
-              <span className="text-center">Actions</span>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-white text-lg font-bold">
+                Course List
+              </h2>
+              <span className="text-white/70 text-sm">
+                {courses.length} Courses
+              </span>
             </div>
-  
-            {courses.map((c) => (
-              <div key={c.id} className="grid grid-cols-4 items-center bg-white/20 dark:bg-white/5 p-3 rounded-xl text-white">
-                <span>
-                  {c.code}
-                  {c.is_carryover && (
-                    <span className="ml-2 text-xs text-yellow-300">🔁</span>
-                  )}
-                </span>
-                <span className="text-center">{c.unit}</span>
-                <span className="text-center">{c.grade}</span>
-                <span className="flex justify-center gap-4">
-                  <FaEdit
-                    onClick={() => openEditModal(c)}
-                    className={`
-                      transition
-                      ${
-                        isDeleting || isAdding
-                          ? "opacity-50 cursor-not-allowed"
-                          : "cursor-pointer hover:text-blue-300"
-                      }
-                    `}
-                  />
-                
-                  <FaTrash
-                    onClick={() => deleteCourseHandler(c.id)}
-                    className={`
-                      transition
-                      ${
-                        isDeleting || isAdding
-                          ? "opacity-50 cursor-not-allowed"
-                          : "cursor-pointer hover:text-red-400"
-                      }
-                    `}
-                  />
-                </span>
+
+            {courses.length === 0 ? (
+              <div className="bg-white/20 dark:bg-white/5 backdrop-blur-md rounded-2xl p-8 text-center">
+                <p className="text-white font-medium">
+                  No courses added yet.
+                </p>
+                <p className="text-white/70 text-sm mt-1">
+                  Add your first course using the form.
+                </p>
               </div>
-            ))}
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {courses.map((c) => (
+                  <div
+                    key={c.id}
+                    className="bg-white/20 dark:bg-white/5 backdrop-blur-md rounded-2xl p-4 space-y-4 border border-white/10"
+                  >
+                    {/* Course heading */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-white font-bold text-lg truncate">
+                          {c.code}
+                        </h3>
+
+                        {c.is_carryover && (
+                          <span className="text-xs text-yellow-300">
+                            ↻ Carryover
+                          </span>
+                        )}
+                      </div>
+
+                      <span className={`shrink-0 px-3 py-1 rounded-full text-sm font-bold ${
+                          c.grade === "A"
+                            ? "bg-green-400/20 text-green-200"
+                            : c.grade === "B"
+                              ? "bg-emerald-400/20 text-emerald-200"
+                              : c.grade === "C"
+                                ? "bg-yellow-400/20 text-yellow-200"
+                                : c.grade === "D"
+                                  ? "bg-orange-400/20 text-orange-200"
+                                  : c.grade === "E"
+                                    ? "bg-rose-400/20 text-rose-200"
+                                    : "bg-red-400/20 text-red-200"
+                        }`}>
+                        {c.grade}
+                      </span>
+                    </div>
+
+                    {/* Course units */}
+                    <div className="flex items-center justify-between border-t border-white/20 pt-3">
+                      <span className="text-white/70 text-sm">
+                        Credit Units
+                      </span>
+                      <span className="text-white font-semibold">
+                        {c.unit} Units
+                      </span>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex justify-end gap-3 border-t border-white/20 pt-3">
+                      <button
+                        type="button"
+                        disabled={isDeleting || isAdding}
+                        onClick={() => openEditModal(c)}
+                        className="p-2 rounded-lg bg-white/10 text-white hover:bg-blue-400/30 transition disabled:opacity-50"
+                        aria-label={`Edit ${c.code}`}
+                      >
+                        <FaEdit />
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isDeleting || isAdding}
+                        onClick={() => deleteCourseHandler(c.id)}
+                        className="p-2 rounded-lg bg-white/10 text-white hover:bg-red-400/30 transition disabled:opacity-50"
+                        aria-label={`Delete ${c.code}`}
+                      >
+                        <FaTrash />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
+
         </div>
       )}
       <EditCourseModal

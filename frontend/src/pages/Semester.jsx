@@ -302,13 +302,15 @@ export default function Semester() {
 
   return (
     <div
-      className="min-h-screen p-8
+      className="min-h-screen 
+      px-4 pt-8 md:pb-8
+      md:pl-68 md:pr-6 md:pt-4
       bg-linear-to-br
       from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]"
+      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden"
     >
       {/* Header */}
-      <div className="fixed top-6 left-4 flex items-center gap-3 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl z-50">
+      <div className="fixed top-6 left-4 md:left-68 flex items-center gap-3 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl z-50">
         <button onClick={() => navigate("/levels")}>
           <FaArrowLeft className="text-white hover:scale-110 transition-transform duration-300 ease-out hover:translate-x-0.5 cursor-pointer" />
         </button>
@@ -324,18 +326,18 @@ export default function Semester() {
       {!currentUser || isLoading ? (
         <SemesterSkeleton />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-20">
-        <button
-          type="button"
-          onClick={() => navigate(`/pdf-extract?level=${levelNumber}`)}
-          className="flex h-40 flex-col items-center justify-center gap-2 rounded-3xl border border-white/50 bg-white/20 p-6 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white/30 dark:border-white/10 dark:bg-white/10 dark:hover:bg-white/15 cursor-pointer"
-        >
-          <span className="text-3xl">📄</span>
-          <span className="font-bold">Upload Result</span>
-          <span className="text-center text-xs text-white/80">
-            Import a downloaded result PDF
-          </span>
-        </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-14 md:pt-20 px-3 pb-10 h-[calc(100vh-90px)] overflow-y-auto scrollbar-hide">
+          <button
+            type="button"
+            onClick={() => navigate(`/pdf-extract?level=${levelNumber}`)}
+            className="flex h-40 flex-col items-center justify-center gap-2 rounded-3xl border border-white/50 bg-white/20 p-6 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white/30 dark:border-white/10 dark:bg-white/10 dark:hover:bg-white/15 cursor-pointer"
+          >
+            <span className="text-3xl">📄</span>
+            <span className="font-bold">Upload Result</span>
+            <span className="text-center text-xs text-white/80">
+              Import a downloaded result PDF
+            </span>
+          </button>
 
           {semesters.map((sem) => {
             const stats = semesterStats[sem.id];
@@ -364,7 +366,7 @@ export default function Semester() {
                   setSelectedSemester(sem);
                 }}
                 isDeleting={isDeleting}
-                className="cursor-pointer hover:scale-105 transition bg-white/30 dark:bg-white/10 backdrop-blur-md rounded-3xl p-6"
+                className="cursor-pointer hover:scale-105 transition bg-white/30 dark:bg-white/10 backdrop-blur-md rounded-3xl p-6 h-40"
               />
             );
           })}

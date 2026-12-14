@@ -151,7 +151,9 @@ export default function Levels() {
   };
 
   return (
-    <div className="min-h-screen p-8 
+    <div className="min-h-screen 
+      px-4 pt-6 md:pb-8
+      md:pl-68 md:pr-6 md:pt-4
       bg-linear-to-br 
       from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
       dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden">
@@ -159,7 +161,7 @@ export default function Levels() {
       <Header title="Levels" subtitle="Your academic levels overview" />
 
       {!currentUser || isLoading ? <LevelsSkeleton /> : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-36 px-3 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-27 sm:pt-30 md:pt-36 px-3 pb-10 h-[calc(100vh-73px)] overflow-y-auto scrollbar-hide ">
           {levels.map((lvl) => {
             const stats = levelStats[lvl.id] || {
               units: 0,

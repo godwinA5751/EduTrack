@@ -84,7 +84,9 @@ export default function ChangePassword() {
 
   return (
     <div className="
-        overflow-hidden min-h-screen p-8 
+        overflow-hidden min-h-screen 
+        px-4 pt-4 pb-28 md:pb-8
+        md:pl-68 md:pr-6 md:pt-4
         bg-linear-to-br 
         from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
         dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]"
