@@ -154,16 +154,17 @@ export default function Admin() {
   };
   
   return (
-  <div className="min-h-screen 
-    px-4 pt-6 md:pb-8
-    md:pl-68 md:pr-6 md:pt-4
-    bg-linear-to-br 
-    from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-    dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden">
+  <div className="
+      flex flex-col
+      h-full min-h-0
+      overflow-hidden
+      px-4 pt-4
+      md:px-6 md:pt-6
+    ">
 
     <Header title="Admin" subtitle="Manage EduTrack users" />
 
-    <div className="pt-27 md:pt-36 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide">
+    <div className="pt-27 md:pt-36 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto desktop-scrollbar">
       {isLoading ? <AdminSkeleton /> : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

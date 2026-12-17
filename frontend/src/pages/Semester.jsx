@@ -302,12 +302,13 @@ export default function Semester() {
 
   return (
     <div
-      className="min-h-screen 
-      px-4 pt-8 md:pb-8
-      md:pl-68 md:pr-6 md:pt-4
-      bg-linear-to-br
-      from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden"
+      className="
+        flex flex-col
+        h-full min-h-0
+        overflow-hidden
+        px-4 pt-7
+        md:px-6 md:pt-6
+      "
     >
       {/* Header */}
       <div className="fixed top-6 left-4 md:left-68 flex items-center gap-3 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl z-50">
@@ -326,7 +327,7 @@ export default function Semester() {
       {!currentUser || isLoading ? (
         <SemesterSkeleton />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-14 md:pt-20 px-3 pb-10 h-[calc(100vh-70px)] overflow-y-auto scrollbar-hide">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 content-start gap-6 pt-14 md:pt-20 px-3 pb-25 md:pd-4 flex-1 min-h-0 overflow-y-auto overflow-x-hidden desktop-scrollbar">
           <button
             type="button"
             onClick={() => navigate(`/pdf-extract?level=${levelNumber}`)}

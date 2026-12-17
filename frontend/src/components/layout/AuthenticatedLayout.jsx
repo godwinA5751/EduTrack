@@ -25,7 +25,18 @@ export default function AuthenticatedLayout() {
         />
       )}
 
-      <Outlet />
+      <main
+        className="
+          h-dvh min-h-0
+          overflow-hidden
+          md:ml-64
+          bg-linear-to-br
+          from-[#A5D1E1] via-[#1c707b] to-[#0D5C75]
+          dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
+        "
+      >
+        <Outlet />
+      </main>
     </>
   );
 }

@@ -27,3 +27,37 @@
     bottom: 1rem;
   }
 }
+
+/* Desktop content scrollbar */
+.desktop-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #199FB1 transparent;
+}
+
+.desktop-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.desktop-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.desktop-scrollbar::-webkit-scrollbar-thumb {
+  background: #199FB1;
+  border-radius: 20px;
+}
+
+.desktop-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0D5C75;
+}
+
+/* Hide scrollbar on mobile */
+@media (max-width: 767px) {
+  .desktop-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .desktop-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

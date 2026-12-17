@@ -105,11 +105,11 @@ export default function Sidebar({ icon, name, role }) {
       <aside
         className="
           hidden md:flex fixed left-0 top-0 z-40
-          h-screen w-64 p-6
+          h-dvh w-64 p-6
           flex-col justify-between
           bg-linear-to-br
-      from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
+        from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
+        dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
           backdrop-blur-xl shadow-xl
           border-r border-white/20
         "
@@ -152,14 +152,25 @@ export default function Sidebar({ icon, name, role }) {
           </div>
         </div>
       </aside>
-
+      {showMore && (
+        <button
+          type="button"
+          className="
+            md:hidden fixed inset-0 z-40
+            bg-black/10
+            cursor-default
+          "
+          onClick={() => setShowMore(false)}
+          aria-label="Close More menu"
+        />
+      )}
       {/* Mobile Bottom Navigation */}
       <nav
         className="
           mobile-bottom-nav
-          md:hidden fixed bottom-0 left-4 right-4 z-50
+          md:hidden fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-4 right-4 z-50
           bg-linear-to-br
-          from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
+          from-[#A5D1E1] via-[#1c707b] to-[#0D5C75]
           dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22]
           backdrop-blur-xl
           shadow-2xl
@@ -168,9 +179,14 @@ export default function Sidebar({ icon, name, role }) {
       >
         {/* More Menu */}
         {showMore && (
-          <div className="absolute bottom-full right-3 mb-3 w-52 rounded-2xl
-            bg-[#0D5C75] dark:bg-[#0B1F2A]
-            border border-white/20 shadow-xl p-2"
+          <div
+            className="
+              absolute bottom-full right-3 mb-3 z-10
+              w-52 rounded-2xl
+          bg-linear-to-br
+          from-[#A5D1E1] via-[#1c707b] to-[#0D5C75]
+          dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] shadow-xl p-2
+            "
           >
             {menuItems
               .filter((item) =>
@@ -191,9 +207,15 @@ export default function Sidebar({ icon, name, role }) {
             )
             .map((item) => (
               <li key={item.name} className="flex flex-1">
-                {renderMenuItem(item, true)}
+                <div
+                  className="flex flex-1"
+                  onClick={() => setShowMore(false)}
+                >
+                  {renderMenuItem(item, true)}
+                </div>
               </li>
-            ))}
+            ))
+          }
 
           <li className="flex flex-1">
             <button

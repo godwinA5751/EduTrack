@@ -344,12 +344,12 @@ export default function Courses() {
   };
 
   return (
-    <div className="min-h-screen 
-      px-4 pt-8 md:pb-8
-      md:pl-68 md:pr-6
-      bg-linear-to-br 
-      from-[#A5D1E1] via-[#199FB1] to-[#0D5C75]
-      dark:from-[#0B1F2A] dark:via-[#0F3A47] dark:to-[#021A22] overflow-hidden">
+    <div className="
+    flex flex-col
+    h-full min-h-0
+    overflow-hidden
+    px-4 pt-7
+    md:px-6 md:pt-6">
       {/* Header */}
       <div className="flex items-center gap-3 fixed top-6 left-4 md:left-68 z-50 bg-white/20 dark:bg-white/5 backdrop-blur-md px-4 py-2 rounded-3xl">
         <button onClick={() => navigate(`/semester?level=${level}`)}>
@@ -363,7 +363,7 @@ export default function Courses() {
 
       {/* Form */}
       {(!currentUser || isLoading) ? <CoursesSkeleton /> : (
-        <div className="grid grid-cols-1 lg:items-start gap-6 pt-14 md:pt-15 px-3 pb-15 h-[calc(100vh-70px)] md:h-[calc(100vh-64px)] overflow-y-auto scrollbar-hide">
+        <div className="page-content grid grid-cols-1 lg:items-start gap-6 pt-14 md:pt-15 px-3 pb-25 md:pb-2 min-h-0 overflow-y-auto overflow-x-auto desktop-scrollbar">
           
           <div className="bg-white/20 dark:bg-white/5 backdrop-blur-md p-5 sm:p-6 rounded-2xl space-y-4">
             <h2 className="text-white font-semibold text-lg">
